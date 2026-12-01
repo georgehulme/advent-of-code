@@ -1,0 +1,26 @@
+# Justfile for running Advent of Code solutions for the year 2026
+
+# Set the shell to use for Windows
+set windows-shell := ["pwsh.exe", "-NoLogo", "-Command"]
+
+# Run a particular day and part
+# Inputs:
+#  - day: The day number to run (1-25)
+#  - part: The part number to run (1-2)
+run day part:
+    @echo "Running day {{day}}, part {{part}}"
+    cargo run --bin day-{{day}} -- --input "day-{{day}}/input.txt" --output "day-{{day}}/p{{part}}.out.txt" --mode "part{{part}}"
+    cat "day-{{day}}/p{{part}}.out.txt"
+
+# Run the example input for a particular day and part
+# Inputs:
+#  - day: The day number to run (1-25)
+#  - part: The part number to run (1-2)
+run-example day part:
+    @echo "Running example for day {{day}}, part {{part}}"
+    cargo run --bin day-{{day}} -- --input "day-{{day}}/example.txt" --output "day-{{day}}/example-p{{part}}.out.txt" --mode "part{{part}}"
+    cat "day-{{day}}/example-p{{part}}.out.txt"
+
+# Run clippy for all targets and features
+clippy:
+    cargo clippy --all-targets --all-features
