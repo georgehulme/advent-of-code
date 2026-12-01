@@ -1,5 +1,5 @@
 [workspace]
-members = ["day-1"]
+members = ["day-1", "shared"]
 resolver = "3"
 
 [workspace.dependencies]

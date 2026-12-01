@@ -5,3 +5,8 @@ edition = "2024"
 
 [dependencies]
 clap = { workspace = true, features = ["derive"] }
+
+shared = { path = "../shared" }
+
+[lints]
+workspace = true
